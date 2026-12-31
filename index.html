@@ -7,313 +7,370 @@
 <title>Happy New Year 2027 💗</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Georgia,serif;
+background:linear-gradient(135deg,#ffe4ef,#fff0f5,#ffd6e7);
+color:#8d2857;
+min-height:100vh;
+overflow-x:hidden;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #ffe4ef, #fff5f9, #ffd6e7);
-  color: #80304f;
-  min-height: 100vh;
-  text-align: center;
+.hearts{
+position:fixed;inset:0;
+pointer-events:none;overflow:hidden;z-index:0;
 }
 
-.container {
-  width: 92%;
-  max-width: 650px;
-  margin: 35px auto;
-  padding: 25px 18px;
-  background: rgba(255,255,255,0.85);
-  border-radius: 25px;
-  box-shadow: 0 8px 30px rgba(180,70,120,0.15);
+.heart{
+position:absolute;bottom:-30px;color:#e879a7;
+animation:float 9s linear infinite;opacity:.6;
 }
 
-.page {
-  display: none;
-  animation: fade 0.5s ease;
+@keyframes float{
+0%{transform:translateY(0) rotate(0);opacity:0}
+15%{opacity:.7}
+100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 
-.page.active {
-  display: block;
+.container{
+width:92%;max-width:650px;min-height:90vh;
+margin:25px auto;padding:30px 22px;
+background:rgba(255,255,255,.76);
+border:1px solid #f4b5ce;border-radius:25px;
+box-shadow:0 10px 35px #d77ca533;
+position:relative;z-index:1;text-align:center;
 }
 
-@keyframes fade {
-  from {opacity: 0; transform: translateY(10px);}
-  to {opacity: 1; transform: translateY(0);}
+.page{display:none;animation:appear .7s ease}
+.page.active{display:block}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
 }
 
-h1 {
-  color: #c43d78;
-  font-size: 30px;
+h1{font-size:32px;margin:30px 0 20px;color:#c13d77}
+h2{color:#c13d77;margin:20px 0}
+p{line-height:1.9;font-size:16px;margin:15px 0}
+
+.big-heart{
+font-size:75px;margin:20px;
+animation:beat 1.5s infinite;
 }
 
-h2 {
-  color: #c43d78;
+@keyframes beat{50%{transform:scale(1.15)}}
+
+button{
+background:linear-gradient(135deg,#e96c9d,#c9437e);
+color:white;border:none;border-radius:30px;
+padding:12px 25px;margin:10px 5px;
+font-size:15px;cursor:pointer;
+box-shadow:0 4px 12px #d56c9b44;
 }
 
-p {
-  line-height: 1.8;
-  font-size: 16px;
+button:hover{transform:translateY(-2px)}
+.navigation{margin-top:30px}
+
+.memory-grid{
+display:grid;grid-template-columns:1fr 1fr;
+gap:12px;margin:22px 0;
 }
 
-.spark {
-  font-size: 48px;
-  margin: 15px;
+.photo{
+aspect-ratio:4/5;border:2px dashed #e99cba;
+border-radius:17px;background:#fff5f9;
+display:grid;place-items:center;overflow:hidden;
+color:#a72e64;font:14px Arial,sans-serif;
+position:relative;
 }
 
-button {
-  background: #d94d89;
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 25px;
-  font-size: 15px;
-  cursor: pointer;
-  margin: 10px 5px;
+.photo img{
+width:100%;height:100%;object-fit:cover;
+position:absolute;inset:0;
 }
 
-button:hover {
-  background: #b83270;
+.photo input{
+position:absolute;width:100%;height:100%;
+opacity:0;cursor:pointer;z-index:2;
 }
 
-.progress {
-  width: 100%;
-  height: 7px;
-  background: #f8d5e4;
-  border-radius: 10px;
-  margin-bottom: 25px;
-  overflow: hidden;
+.letter{
+background:#fff0f5;
+padding:22px;
+border-radius:18px;
+text-align:left;
+line-height:2;
+margin-top:20px;
 }
 
-.progress-bar {
-  height: 100%;
-  width: 20%;
-  background: #d94d89;
-  transition: width 0.3s;
+.letter p{margin:15px 0;line-height:2}
+
+.footer{
+font-size:13px;color:#ba6a8b;margin-top:35px;
 }
 
-/* MEMORY PHOTOS */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 20px auto;
-  width: 100%;
-}
-
-.photo {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border: 3px solid #f3b4ce;
-  border-radius: 16px;
-  background: #fff0f6;
-}
-
-.photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  color: #ed82ad;
-  font-size: 20px;
-  animation: float 8s linear infinite;
-  pointer-events: none;
-  z-index: 0;
-}
-
-@keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-.footer {
-  margin-top: 25px;
-  font-size: 12px;
-  color: #b46a8a;
-}
-
-@media (max-width: 400px) {
-  .container {
-    padding: 20px 12px;
-  }
-  h1 {
-    font-size: 25px;
-  }
+@media(max-width:400px){
+h1{font-size:26px}
+.container{padding:20px 14px}
 }
 </style>
 </head>
 
 <body>
 
+<div class="hearts" id="hearts"></div>
+
 <audio id="music" loop>
-  <source src="assets/song.mp3" type="audio/mpeg">
+<source src="assets/song.mp3" type="audio/mpeg">
 </audio>
 
 <div class="container">
 
-<div class="progress">
-  <div class="progress-bar" id="progressBar"></div>
-</div>
-
 <!-- PAGE 1 -->
-<section class="page active">
-  <div class="spark">💗</div>
-  <h1>Happy New Year 2027</h1>
-  <h2>For Srabony</h2>
-  <p>A little surprise made with love, just for you.</p>
-  <p>নতুন বছরের শুরুটা হোক কিছু সুন্দর মুহূর্ত দিয়ে।</p>
-  <button onclick="startSurprise()">Open Your Surprise 💌</button>
+<section class="page active" id="page1">
+<div class="big-heart">💗</div>
+<h1>Happy New Year 2027</h1>
+<h2>Dear Srabony ❤️</h2>
+<p>
+A new year, a new beginning,<br>
+but some people remain special<br>
+in every chapter of life.
+</p>
+<p>And you are one of those special people. 🌸</p>
+<button onclick="playMusic()">🎵 Play Music</button>
+<div class="navigation">
+<button onclick="nextPage()">Open Your Surprise 💌</button>
+</div>
 </section>
 
 <!-- PAGE 2 -->
-<section class="page">
-  <div class="spark">💌</div>
-  <h2>A Little Letter</h2>
-  <p>
-    Dear Srabony,<br><br>
-    নতুন বছরের অনেক অনেক শুভেচ্ছা।
-    জীবনের প্রতিটি নতুন দিন তোমার জন্য
-    বয়ে আনুক আনন্দ, শান্তি আর সুন্দর কিছু মুহূর্ত।
-    <br><br>
-    পুরোনো বছরের সব স্মৃতি সঙ্গে নিয়ে
-    নতুন বছরটা শুরু হোক নতুন আশা আর স্বপ্নে।
-    <br><br>
-    Always keep smiling. 💗
-  </p>
+<section class="page" id="page2">
+<h1>A New Beginning 🌷</h1>
+<div class="big-heart">💕</div>
+<p>
+Another year has arrived.<br>
+I hope this year brings you endless happiness,
+beautiful memories and countless reasons to smile.
+</p>
+<p>
+May every little dream of yours find its way
+towards reality.
+</p>
+<div class="navigation">
+<button onclick="prevPage()">← Back</button>
+<button onclick="nextPage()">Next →</button>
+</div>
 </section>
 
 <!-- PAGE 3 -->
-<section class="page">
-  <div class="spark">📸</div>
-  <h2>Our Little Memory Corner</h2>
-  <p>
-    কিছু মুহূর্ত ছবিতে থেকে যায়,
-    আর কিছু থেকে যায় মনের ভেতর।
-  </p>
+<section class="page" id="page3">
+<h1>Memory Corner 📸</h1>
+<p>Some moments deserve to be remembered forever.</p>
 
-  <div class="grid">
-    <div class="photo">
-      <img src="assets/photo1.jpg" alt="Memory 1">
-    </div>
+<div class="memory-grid">
 
-    <div class="photo">
-      <img src="assets/photo2.jpg" alt="Memory 2">
-    </div>
+<div class="photo">
+<span>📷 Photo 1</span>
+<input type="file" accept="image/*" onchange="loadPhoto(this)">
+</div>
 
-    <div class="photo">
-      <img src="assets/photo3.jpg" alt="Memory 3">
-    </div>
+<div class="photo">
+<span>📷 Photo 2</span>
+<input type="file" accept="image/*" onchange="loadPhoto(this)">
+</div>
 
-    <div class="photo">
-      <img src="assets/4.jpeg" alt="Memory 4">
-    </div>
-  </div>
+<div class="photo">
+<span>📷 Photo 3</span>
+<input type="file" accept="image/*" onchange="loadPhoto(this)">
+</div>
+
+<div class="photo">
+<span>📷 Photo 4</span>
+<input type="file" accept="image/*" onchange="loadPhoto(this)">
+</div>
+
+</div>
+
+<p>Every picture tells a little story. 💗</p>
+
+<div class="navigation">
+<button onclick="prevPage()">← Back</button>
+<button onclick="nextPage()">Next →</button>
+</div>
 </section>
 
-<!-- PAGE 4 -->
-<section class="page">
-  <div class="spark">✨</div>
-  <h2>My Wishes for You</h2>
-  <p>
-    নতুন বছরে তোমার প্রতিটি স্বপ্ন পূরণ হোক।
-    <br><br>
-    তোমার দিনগুলো কাটুক হাসি আর আনন্দে।
-    <br><br>
-    জীবনের প্রতিটি পথে তুমি খুঁজে পাও
-    সাফল্য, শান্তি এবং অসংখ্য সুন্দর মুহূর্ত।
-    <br><br>
-    May 2027 be beautiful for you! 💗
-  </p>
+<!-- PAGE 4: LETTER -->
+<section class="page" id="page4">
+<h1>A Letter For You 💌</h1>
+
+<div class="letter">
+
+<p><b>প্রিয় আমার পাখি,</b> ❤️</p>
+
+<p>
+জানো বউ, ২০২৬ সালটা আমার কাছে একটু অন্যরকম।
+কারণ এই বছরেই ২ ডিসেম্বর তুমি আমার জীবনের একটা
+বিশেষ অংশ হয়ে এসেছো। হয়তো আমাদের গল্পের শুরুটা
+খুব বেশি দিনের নয়, কিন্তু এই অল্প সময়ের মধ্যেই
+তোমাকে ঘিরে কত ছোট ছোট অনুভূতি, কত হাসি,
+কত অভিমান আর কত স্বপ্ন জমা হয়েছে!
+</p>
+
+<p>
+দেখতে দেখতে একটা নতুন বছর চলে এলো।
+জানি না ২০২৭ আমাদের জন্য কী নিয়ে অপেক্ষা করছে।
+তবে একটা ইচ্ছে আছে, নতুন বছরের প্রতিটি সুন্দর
+মুহূর্তে যেন তোমার মুখের হাসির একটা কারণ হতে পারি।
+</p>
+
+<p>
+পাখি, আমি জানি না ভালোবাসার গল্পগুলো ঠিক কেমন
+হওয়া উচিত। তবে আমি চাই আমাদের গল্পটা হোক এমন,
+যেখানে রাগ থাকবে, অভিমান থাকবে, মান-অভিমান
+ভাঙানোর গল্প থাকবে, আবার দিনশেষে একে অপরের
+প্রতি সুন্দর একটা টানও থাকবে।
+</p>
+
+<p>
+বউ, তোমার সব স্বপ্ন পূরণ হোক। জীবনে অনেক বড় হও,
+নিজের পছন্দের জায়গায় পৌঁছাও। তোমার খারাপ দিনগুলোতে
+সাহস খুঁজে পাও, আর ভালো দিনগুলোতে মন খুলে হাসো।
+</p>
+
+<p>
+আমাদের সম্পর্কটা এখনো নতুন। সামনে একে অপরকে
+জানার, বোঝার, অনেক কিছু শেখার সময় পড়ে আছে।
+আমি চাই, আমরা তাড়াহুড়ো না করে সুন্দরভাবে
+একসঙ্গে এই পথটা এগিয়ে যাই।
+</p>
+
+<p>
+<b>
+একটা নতুন বছর, একটা নতুন অধ্যায়, আর আমাদের
+গল্পের আরও অনেক সুন্দর মুহূর্তের অপেক্ষা... 🥹
+</b>
+</p>
+
+<p>
+<b>Happy New Year 2027, আমার বউ! ❤️</b>
+</p>
+
+<p>
+অনেক ভালোবাসা রইল তোমার জন্য।
+</p>
+
+<p>
+<b>ইতি,<br>তোমার আরিফ।</b> 💗
+</p>
+
+</div>
+
+<div class="navigation">
+<button onclick="prevPage()">← Back</button>
+<button onclick="nextPage()">Next →</button>
+</div>
 </section>
 
 <!-- PAGE 5 -->
-<section class="page">
-  <div class="spark">🎀</div>
-  <h1>Happy New Year!</h1>
-  <h2>Srabony 💗</h2>
-  <p>
-    নতুন বছরের প্রতিটি দিন হোক
-    তোমার জন্য বিশেষ।
-    <br><br>
-    Keep shining, keep smiling
-    and keep making beautiful memories.
-    <br><br>
-    With lots of good wishes. 💕
-  </p>
-  <div class="spark">🌸💗🌸</div>
+<section class="page" id="page5">
+<div class="big-heart">❤️</div>
+<h1>Once Again...</h1>
+<h2>Happy New Year 2027!</h2>
+
+<p>
+May this year be full of beautiful surprises,
+endless happiness and unforgettable moments.
+</p>
+
+<p>Stay happy. Keep smiling. 🌸</p>
+
+<h2>With Love,</h2>
+<h1>Arif 💗</h1>
+
+<button onclick="prevPage()">← Back</button>
+<button onclick="goHome()">Start Again ↻</button>
 </section>
 
-<div>
-  <button id="backBtn" onclick="changePage(-1)" style="display:none">
-    ← Back
-  </button>
-  <button id="nextBtn" onclick="changePage(1)">
-    Next →
-  </button>
+<div class="footer">
+Made with 💗 for a special person
 </div>
-
-<div class="footer">Made with love 💗 | New Year 2027</div>
 
 </div>
 
 <script>
-let currentPage = 0;
-const pages = document.querySelectorAll(".page");
-const music = document.getElementById("music");
+let currentPage=1;
+const totalPages=5;
 
-function showPage() {
-  pages.forEach((page, index) => {
-    page.classList.toggle("active", index === currentPage);
-  });
+function showPage(number){
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
 
-  document.getElementById("backBtn").style.display =
-    currentPage === 0 ? "none" : "inline-block";
-
-  document.getElementById("nextBtn").style.display =
-    currentPage === pages.length - 1 ? "none" : "inline-block";
-
-  document.getElementById("progressBar").style.width =
-    ((currentPage + 1) / pages.length * 100) + "%";
+document.getElementById('page'+number).classList.add('active');
+currentPage=number;
+window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function startSurprise() {
-  music.play().catch(() => {});
-  changePage(1);
+function nextPage(){
+if(currentPage<totalPages){
+showPage(currentPage+1);
+}
 }
 
-function changePage(direction) {
-  currentPage += direction;
-
-  if (currentPage < 0) currentPage = 0;
-  if (currentPage >= pages.length) currentPage = pages.length - 1;
-
-  showPage();
+function prevPage(){
+if(currentPage>1){
+showPage(currentPage-1);
+}
 }
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = "♥";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 10000);
+function goHome(){
+showPage(1);
 }
 
-setInterval(createHeart, 900);
-showPage();
+function playMusic(){
+const music=document.getElementById('music');
+music.play().catch(()=>{
+alert('Please check that assets/song.mp3 exists.');
+});
+}
+
+function loadPhoto(input){
+const file=input.files[0];
+
+if(file){
+const reader=new FileReader();
+
+reader.onload=function(e){
+const box=input.parentElement;
+let img=box.querySelector('img');
+
+if(!img){
+img=document.createElement('img');
+box.appendChild(img);
+}
+
+img.src=e.target.result;
+box.querySelector('span').style.display='none';
+};
+
+reader.readAsDataURL(file);
+}
+}
+
+// Floating hearts
+const hearts=document.getElementById('hearts');
+
+for(let i=0;i<25;i++){
+const heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='♥';
+heart.style.left=Math.random()*100+'%';
+heart.style.animationDuration=(6+Math.random()*8)+'s';
+heart.style.animationDelay=Math.random()*8+'s';
+heart.style.fontSize=(12+Math.random()*20)+'px';
+hearts.appendChild(heart);
+}
 </script>
 
 </body>
