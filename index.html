@@ -66,7 +66,7 @@ Thank you for coming into my life, Srabony. I love you so much, bou. Happy New Y
 
 Happy New Year 2027, Srabony! 💗</p><div class="spark">💗 🌸 💗</div></section>
 <div class="actions"><button class="alt" id="back" onclick="move(-1)">← Back</button><button id="next" onclick="move(1)">Next →</button></div><div class="progress"><span id="bar"></span></div>
-<div class="music"><div class="kicker">A song for this moment</div><p class="small">Music is set to start when you open the surprise. তোমার MP3 গানটি <b>assets/song.mp3</b> নামে যোগ করলে এখানে বাজবে।</p><audio id="player" controls loop autoplay><source src="music.mpeg" type="audio/mpeg">
+<div class="music"><div class="kicker">A song for this moment</div><p class="small">Music is set to start when you open the surprise. তোমার MP3 গানটি <b>assets/song.mp3</b> নামে যোগ করলে এখানে বাজবে।</p><audio id="player" controls loop autoplay><source src="song.mp3" type="audio/mpeg">
 let current=0;const pages=[...document.querySelectorAll('.page')],player=document.getElementById('player');
 function show(){pages.forEach((p,i)=>p.classList.toggle('active',i===current));document.getElementById('back').disabled=current===0;document.getElementById('next').textContent=current===pages.length-1?'Start again ↻':'Next →';document.getElementById('bar').style.width=((current+1)/pages.length*100)+'%'}
 function move(d){current=(current===pages.length-1&&d===1)?0:Math.max(0,Math.min(pages.length-1,current+d));show()}
